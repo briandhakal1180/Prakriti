@@ -1,0 +1,25 @@
+.DS_Store
+
+# dependencies
+node_modules/
+vendor/
+
+# build output
+.next/
+out/
+build/
+public/build/
+tsconfig.tsbuildinfo
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# logs / caches
+*.log
+.phpunit.result.cache
+storage/*.key
+storage/pail/
+.pnp.*
+coverage/

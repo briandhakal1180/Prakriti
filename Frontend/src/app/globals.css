@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #e8546d;
+  --color-ink: #2d2a26;
+  --color-cream: #ffffff;
+  --color-sand: #fbf5ef;
+  --color-band: #6ec1e4;
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-serif: var(--font-ibarra), serif;
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-sans text-[1.125rem] font-normal leading-[1.6em] tracking-[-1px] text-ink antialiased;
+  }
+  p {
+    @apply text-[1.125rem];
+  }
+}
+
+@layer components {
+  .display {
+    @apply font-sans font-black leading-[1.1em] tracking-[-0.05em];
+  }
+  .eyebrow {
+    @apply font-serif font-medium leading-[1.1em] tracking-[-0.05em];
+  }
+  .lede {
+    @apply font-sans text-[1.125rem] font-medium leading-[1.4em] tracking-[-0.05em];
+  }
+  .btn {
+    @apply inline-block bg-primary px-[50px] py-[30px] text-center font-sans text-[0.9rem] font-bold uppercase leading-none tracking-[0.05em] text-ink transition-colors duration-500 hover:bg-ink hover:text-primary max-md:px-[25px] max-md:py-[10px] max-md:text-sm;
+  }
+  .btn-dark {
+    @apply inline-block bg-ink px-[50px] py-[30px] text-center font-sans text-[0.9rem] font-bold uppercase leading-none tracking-[0.05em] text-primary transition-colors duration-500 hover:bg-sand hover:text-ink max-md:px-[25px] max-md:py-[25px];
+  }
+  .link-more {
+    @apply inline-flex items-center gap-2.5 font-sans text-[0.9rem] font-bold uppercase leading-none tracking-[0.05em] transition-colors duration-300 hover:text-primary;
+  }
+  .link-more::after {
+    content: "→";
+    transition: transform 0.25s ease-in-out;
+  }
+  .link-more:hover::after {
+    transform: translateX(3px);
+  }
+  .link-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink px-5 py-3 font-sans text-[0.85rem] font-bold uppercase leading-none tracking-[0.05em] text-ink transition-colors duration-300 hover:bg-ink hover:text-primary;
+  }
+  .link-pill::after {
+    content: "→";
+    transition: transform 0.25s ease-in-out;
+  }
+  .link-pill:hover::after {
+    transform: translateX(3px);
+  }
+  .meta-label {
+    @apply font-sans text-[0.9rem] font-bold uppercase leading-none tracking-[0.05em];
+  }
+  .img-caption {
+    @apply mt-2.5 font-sans text-[0.9rem] font-bold uppercase leading-none tracking-[0.05em];
+  }
+  .carousel-track {
+    --per: 3;
+    --gap: 1.25rem;
+  }
+  .carousel-slide {
+    flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+    scroll-snap-align: start;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .word {
+    display: inline-block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-shown="true"] .word {
+    transform: none;
+  }
+}
+
+@media (scripting: none) {
+  .word {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .word {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* paragraph scroll reveal
+   The animation itself is driven by the Web Animations API (see
+   components/paragraph-reveal.tsx). CSS only provides the pre-reveal state and
+   the no-JS / reduced-motion fallbacks, so no DOM mutation is needed. */
+@media (prefers-reduced-motion: no-preference) {
+  @media (scripting: enabled) {
+    p {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+    }
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
